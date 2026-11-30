@@ -14,11 +14,24 @@ uuid_regex = settings.UUID_REGEX
 from bcgov_arches_common.views.api.pmbc import PMBCParcelByPidView, PMBCParcelByPinView
 from bcgov_arches_common.views.api.reference_number import ReferenceNumberView
 
+# TODO: Remove this import when upgrading to Arches 8.2. See controlled_list_options.py.
+from bcgov_arches_common.views.api.controlled_list_options import ExtendedListOptionsView
+
 urlpatterns = [
     path(
         "api/concepts_for_node/<slug:graph_slug>/<slug:node_alias>",
         ConceptsForNode.as_view(),
         name="concepts_for_node",
+    ),
+    # TODO: Remove this URL registration when upgrading to Arches 8.2.
+    # This overrides arches-controlled-lists' controlled_list_options view to
+    # add 'guide' and 'note_values' fields required by ReferenceCheckboxWidget.
+    # For this override to take effect, bcgov_arches_common URLs must be
+    # included BEFORE arches_controlled_lists URLs in the host app's urls.py.
+    path(
+        "api/controlled_list_options",
+        ExtendedListOptionsView.as_view(),
+        name="controlled_list_options",
     ),
     path("api/user/", api_user.UserView.as_view(), name="api_user"),
     path("api/map-data", map.MapDataAPI.as_view(), name="api-map-data"),
