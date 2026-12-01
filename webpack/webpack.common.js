@@ -536,6 +536,7 @@ module.exports = () => {
                 new VueLoaderPlugin(),
             ],
             resolve: {
+                extensions: ['.ts', '.tsx', '.vue', '.js', '.json', '.wasm'],
                 modules: [
                     Path.resolve(__dirname, PROJECT_RELATIVE_NODE_MODULES_PATH),
                 ],

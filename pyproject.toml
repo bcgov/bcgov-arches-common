@@ -7,6 +7,7 @@ name = "bcgov-arches-common"
 version = "2.1.0b5"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
 authors = []
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -15,7 +16,6 @@ classifiers = [
     "Intended Audience :: Developers",
     "Intended Audience :: Information Technology",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -31,9 +31,6 @@ dependencies = [
     "authlib",
 ]
 dynamic = []
-
-[project.license]
-text = "GNU AGPL3"
 
 [project.optional-dependencies]
 dev = [ "black==24.4.2", "coverage", "django-silk==5.1.0", "livereload", "pre-commit==3.8.0", "sst",]
