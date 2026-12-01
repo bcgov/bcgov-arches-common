@@ -161,6 +161,7 @@ INSTALLED_APPS = (
     "corsheaders",
     "oauth2_provider",
     "django_celery_results",
+    "arches_querysets",
     "arches_controlled_lists",
     "arches_vue_components",
     # "silk",
