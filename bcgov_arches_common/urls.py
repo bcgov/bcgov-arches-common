@@ -15,7 +15,9 @@ from bcgov_arches_common.views.api.pmbc import PMBCParcelByPidView, PMBCParcelBy
 from bcgov_arches_common.views.api.reference_number import ReferenceNumberView
 
 # TODO: Remove this import when upgrading to Arches 8.2. See controlled_list_options.py.
-from bcgov_arches_common.views.api.controlled_list_options import ExtendedListOptionsView
+from bcgov_arches_common.views.api.controlled_list_options import (
+    ExtendedListOptionsView,
+)
 
 urlpatterns = [
     path(
