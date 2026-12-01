@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bcgov-arches-common"
-version = "2.1.0b5"
+version = "2.1.0b6"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "AGPL-3.0-or-later"
@@ -36,4 +36,4 @@ dynamic = []
 dev = [ "black==24.4.2", "coverage", "django-silk==5.1.0", "livereload", "pre-commit==3.8.0", "sst",]
 
 [tool.setuptools.packages.find]
-exclude = ["tests*"]
+exclude = [ "tests*",]
