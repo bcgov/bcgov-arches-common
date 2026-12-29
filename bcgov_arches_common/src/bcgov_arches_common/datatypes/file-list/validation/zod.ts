@@ -33,7 +33,7 @@ export function getFileListValueSchema(maxFiles: number = 0) {
             ctx.addIssue({
                 code: z.ZodIssueCode.too_big,
                 maximum: maxFiles,
-                type: 'array',
+                origin: 'array',
                 inclusive: true,
                 message: `Maximum ${maxFiles} file${maxFiles === 1 ? '' : 's'} allowed`,
                 path: ['node_value'],
@@ -48,7 +48,7 @@ export function getFileListValueRequiredSchema(maxFiles: number = 0) {
             ctx.addIssue({
                 code: z.ZodIssueCode.too_small,
                 minimum: 1,
-                type: 'array',
+                origin: 'array',
                 inclusive: true,
                 message: 'At least one file is required',
                 path: ['node_value'],
@@ -58,7 +58,7 @@ export function getFileListValueRequiredSchema(maxFiles: number = 0) {
             ctx.addIssue({
                 code: z.ZodIssueCode.too_big,
                 maximum: maxFiles,
-                type: 'array',
+                origin: 'array',
                 inclusive: true,
                 message: `Maximum ${maxFiles} file${maxFiles === 1 ? '' : 's'} allowed`,
                 path: ['node_value'],
