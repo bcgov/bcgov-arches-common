@@ -18,7 +18,7 @@ export const StringNodeValueRequiredSchema = z.looseObject({
 
 export const StringValueSchema = z.object({
     display_value: z.string(),
-    node_value: StringNodeValueSchema,
+    node_value: StringNodeValueSchema.nullable(),
 });
 
 export const StringValueRequiredSchema = z.object({
@@ -95,9 +95,10 @@ export function getRichTextValueRequiredSchema(maxLength: number = 0) {
               en: LanguageValueSchema.safeExtend({
                   value: z
                       .string()
-                      .refine((value: string) => value !== '', {
-                          message: 'Value is required.',
-                      })
+                      .refine(
+                          (value: string) => htmlToPlainText(value).length > 0,
+                          { message: 'Value is required.' },
+                      )
                       .refine(
                           (value: string) =>
                               htmlToPlainText(value).length <= maxLength,

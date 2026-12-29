@@ -13,6 +13,7 @@ from bcgov_arches_common.views.api.edit_log import ResourceEditLogView
 uuid_regex = settings.UUID_REGEX
 from bcgov_arches_common.views.api.pmbc import PMBCParcelByPidView, PMBCParcelByPinView
 from bcgov_arches_common.views.api.reference_number import ReferenceNumberView
+from bcgov_arches_common.views.api.bc_geocoder import BCGeocoderView
 
 # TODO: Remove this import when upgrading to Arches 8.2. See controlled_list_options.py.
 from bcgov_arches_common.views.api.controlled_list_options import (
@@ -74,6 +75,7 @@ urlpatterns = [
         ReferenceNumberView.as_view(),
         name="get_next_reference_number",
     ),
+    path("api/bc-geocoder", BCGeocoderView.as_view(), name="bc-geocoder"),
 ]
 
 # Adds URL pattern to serve media files during development
