@@ -1,6 +1,10 @@
 // zod.file-list.test.ts
 import { describe, it, expect } from 'vitest';
-import { FileListValueSchema } from '@/bcgov_arches_common/datatypes/file-list/validation/zod';
+import {
+    FileListValueSchema,
+    getFileListValueSchema,
+    getFileListValueRequiredSchema,
+} from '@/bcgov_arches_common/datatypes/file-list/validation/zod';
 import { MimeType } from '@/bcgov_arches_common/datatypes/file-list/validation/constants';
 
 // Fixed UUIDs for repeatable tests
@@ -137,5 +141,92 @@ describe('FileListValueSchema', () => {
             node_value: [{ name: 'oops' }] as any,
         });
         expect(() => FileListValueSchema.parse(badMissingFields)).toThrow();
+    });
+
+    it('accepts /files/<uuid> path URLs', () => {
+        const filesPathItem = validFile({
+            url: `/files/${uuidA}`,
+            file: { objectURL: `/files/${uuidA}` },
+        });
+        const parsed = FileListValueSchema.parse(
+            validValue({ node_value: [filesPathItem] }),
+        );
+        expect(parsed.node_value[0].url).toBe(`/files/${uuidA}`);
+    });
+
+    it('rejects /files/ paths with a non-UUID segment', () => {
+        const bad = validValue({
+            node_value: [
+                validFile({
+                    url: '/files/not-a-uuid' as any,
+                    file: { objectURL: `/files/${uuidA}` },
+                }),
+            ],
+        });
+        expect(() => FileListValueSchema.parse(bad)).toThrow(/blob url/i);
+    });
+});
+
+describe('getFileListValueSchema(maxFiles)', () => {
+    it('with no maxFiles, imposes no limit (same as FileListValueSchema)', () => {
+        const Schema = getFileListValueSchema();
+        const many = validValue({
+            node_value: [validFile(), validFile(), validFile()],
+        });
+        expect(Schema.safeParse(many).success).toBe(true);
+    });
+
+    it('with maxFiles=1, accepts exactly one file', () => {
+        const Schema1 = getFileListValueSchema(1);
+        expect(Schema1.safeParse(validValue()).success).toBe(true);
+    });
+
+    it('with maxFiles=1, rejects two files', () => {
+        const Schema1 = getFileListValueSchema(1);
+        const bad = validValue({ node_value: [validFile(), validFile()] });
+        const result = Schema1.safeParse(bad);
+        expect(result.success).toBe(false);
+        expect(JSON.stringify(result)).toMatch(/Maximum 1 file allowed/);
+    });
+
+    it('with maxFiles=2, accepts two files', () => {
+        const Schema2 = getFileListValueSchema(2);
+        const ok = validValue({ node_value: [validFile(), validFile()] });
+        expect(Schema2.safeParse(ok).success).toBe(true);
+    });
+
+    it('with maxFiles=2, allows an empty list', () => {
+        const Schema2 = getFileListValueSchema(2);
+        expect(Schema2.safeParse(validValue({ node_value: [] })).success).toBe(
+            true,
+        );
+    });
+});
+
+describe('getFileListValueRequiredSchema(maxFiles)', () => {
+    it('rejects an empty file list', () => {
+        const Schema = getFileListValueRequiredSchema();
+        const result = Schema.safeParse(validValue({ node_value: [] }));
+        expect(result.success).toBe(false);
+        expect(JSON.stringify(result)).toMatch(/At least one file is required/);
+    });
+
+    it('accepts a single file', () => {
+        const Schema = getFileListValueRequiredSchema();
+        expect(Schema.safeParse(validValue()).success).toBe(true);
+    });
+
+    it('with maxFiles=1, rejects two files', () => {
+        const Schema1 = getFileListValueRequiredSchema(1);
+        const bad = validValue({ node_value: [validFile(), validFile()] });
+        const result = Schema1.safeParse(bad);
+        expect(result.success).toBe(false);
+        expect(JSON.stringify(result)).toMatch(/Maximum 1 file allowed/);
+    });
+
+    it('with maxFiles=2, accepts two files', () => {
+        const Schema2 = getFileListValueRequiredSchema(2);
+        const ok = validValue({ node_value: [validFile(), validFile()] });
+        expect(Schema2.safeParse(ok).success).toBe(true);
     });
 });

@@ -45,9 +45,11 @@ describe('StringValueSchema (optional value, required object)', () => {
         expect(() => StringValueSchema.parse(bad)).toThrow();
     });
 
-    it('rejects when node_value is null (schema expects an object)', () => {
-        const bad = base({ node_value: null as any });
-        expect(() => StringValueSchema.parse(bad)).toThrow();
+    it('accepts null for node_value (nullable)', () => {
+        const parsed = StringValueSchema.parse(
+            base({ node_value: null as any }),
+        );
+        expect(parsed.node_value).toBeNull();
     });
 
     it('rejects when "en" key is missing in node_value', () => {
@@ -240,6 +242,14 @@ describe('getRichTextValueRequiredSchema(maxLength)', () => {
         });
         const parsed = Schema5.parse(nullVal);
         expect(parsed.node_value.en.value).toBeNull();
+    });
+
+    it('with maxLength>0, rejects HTML-only empty content like <p></p>', () => {
+        const Schema5 = getRichTextValueRequiredSchema(5);
+        const bad = base({ node_value: baseNode({ value: '<p></p>' }) });
+        const result = Schema5.safeParse(bad);
+        expect(result.success).toBe(false);
+        expect(JSON.stringify(result)).toMatch(/Value is required/i);
     });
 });
 
